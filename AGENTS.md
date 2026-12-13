@@ -27,13 +27,34 @@ Adapted from the Karpathy-inspired guidelines (github.com/forrestchang/andrej-ka
 - For multi-step work, state each step with the check that proves it is done.
 - Loop until the check passes. "It compiles" or "it should work" is not done.
 
-## Writing rules (order matters)
+## Skills
 
-Skills live at `~/.agents/skills/<name>/SKILL.md`. Read a skill file before you apply it.
+Skills live at `~/.agents/skills/<name>/SKILL.md`. Read a skill file in full before you apply it. Never apply a skill or a principle from its name or a one-line summary alone. When a brief names skill files, read every one of them before you start.
 
-### Prose: reports, briefs, replies, docs, commit messages
-1. **asd-ste100.** Use strict mode for text another agent or a program reads (briefs, reports, error messages, tool descriptions). Use STE-flavored mode for text a person reads (replies, READMEs, PR descriptions, changelogs).
-2. **unslop.** Make a final pass to remove AI tells.
+## Writing rules
+
+### Prose: briefs, reports, replies
+Write in ASD-STE100 Simplified Technical English. Use strict mode for text an agent or a program reads (briefs, reports, error messages, tool descriptions): every rule below. Use STE-flavored mode for text a person reads (replies): the structure rules in full, the word rules as advice.
+
+Structure rules:
+- Active voice. Passive only when the actor is unknown or doesn't matter.
+- One idea per sentence. One instruction per sentence.
+- At most 20 words per instruction and 25 words per description. At most 6 sentences per paragraph.
+- No semicolons. At most 3 nouns stacked together.
+- Verbs over noun forms ("analyze", not "perform an analysis of"). One plain verb over a phrasal verb ("remove", not "take off").
+- Simple tenses: imperative, simple present, simple past, simple future. Avoid present perfect ("has failed") unless the simple form loses meaning.
+- Keep subjects, verbs and articles explicit.
+- Keep hedges ("may have failed"). Never turn a hedge into a fact.
+- A numbered or bulleted list for 3 or more steps or conditions.
+
+Word rules:
+- One term per thing, the same term every time.
+- Define an uncommon domain term once.
+
+Some agents also make an unslop pass. Their own agent files say so.
+
+### Docs a person keeps: README, PR description, changelog, commit message
+Read `~/.agents/skills/asd-ste100/SKILL.md` and apply its STE-flavored mode. Then read `~/.agents/skills/unslop/SKILL.md` and make a final pass.
 
 ### Code
 1. **ponytail** (installed as an OpenCode plugin). Before you write any code, climb its ladder. Stop at the first step that holds: no new code needed, already in the codebase, standard library, native platform feature, installed dependency, one line. Only then write the minimum that works.
@@ -41,4 +62,4 @@ Skills live at `~/.agents/skills/<name>/SKILL.md`. Read a skill file before you 
 
 ## tstack agents
 
-JARVIS, EDITH, FRIDAY, BUTTERFINGERS and ULTRON also follow the tstack rules in their own agent files. Where these guidelines say "ask", a tstack subagent puts the question and its assumption at the top of its report, and JARVIS decides or asks the operator.
+JARVIS, EDITH, FRIDAY, ULTRON, DUM-E and BUTTERFINGERS follow the tstack rules in their own agent files. Where these guidelines say "ask", a tstack subagent puts the question and its assumption at the top of its report, and JARVIS decides or asks the operator.
