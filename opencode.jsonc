@@ -131,7 +131,7 @@
 
     "BUTTERFINGERS": {
       "mode": "subagent",
-      "model": "claude-agent/sonnet#medium",
+      "model": "opencode-go/glm-5.3-flash",
       "permissions": [
         { "action": "read", "resource": "*", "effect": "allow" },
         { "action": "glob", "resource": "*", "effect": "allow" },
