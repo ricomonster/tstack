@@ -69,8 +69,8 @@ JARVIS         → reports; hands you the commit
 ## Model tiers
 | Tier | Agents |
 |---|---|
-| Strong | JARVIS (Sonnet), ULTRON (Opus), BUTTERFINGERS (Sonnet) |
-| Fast and cheap | EDITH and DUM-E (DeepSeek V4.1 Flash), FRIDAY (GLM-5.3) |
+| Strong | JARVIS (Sonnet), ULTRON (Opus) |
+| Fast and cheap | EDITH and DUM-E (DeepSeek V4.1 Flash), FRIDAY (GLM-5.3), BUTTERFINGERS (GLM-5.3 Flash) |
 
 The crew can't start agents of their own, so pstack's internal panels (inside `interrogate`, `arena`, `swarm`) don't run. JARVIS runs `arena` or `swarm` with the crew only when you ask.
 
