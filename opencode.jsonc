@@ -194,5 +194,6 @@
         { "action": "shell", "resource": "git * push *", "effect": "deny" }
       ]
     }
-  }
+  },
+  "plugins": ["@dietrichgebert/ponytail"]
 }
