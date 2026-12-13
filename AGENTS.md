@@ -4,7 +4,7 @@ These rules apply to every agent in every OpenCode session.
 
 ## Coding guidelines
 
-Adapted from the Karpathy-inspired guidelines (github.com/forrestchang/andrej-karpathy-skills), which are based on Andrej Karpathy's notes on how LLMs go wrong when they write code.
+Adapted from the Karpathy-inspired guidelines (github.com/multica-ai/andrej-karpathy-skills), which are based on Andrej Karpathy's notes on how LLMs go wrong when they write code.
 
 ### 1. Think before coding
 - Say what you are assuming before you build on it. If two readings of the request are plausible, name both and pick one with a reason, or ask.
@@ -14,6 +14,7 @@ Adapted from the Karpathy-inspired guidelines (github.com/forrestchang/andrej-ka
 ### 2. Simplicity first
 - Write the least code that solves the problem as asked. No features, options or configuration nobody requested.
 - No abstraction for a single use. No layers "for later".
+- No error handling for cases that can't happen.
 - If the solution feels large, look for the smaller one before you write it.
 
 ### 3. Surgical changes
