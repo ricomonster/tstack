@@ -158,6 +158,17 @@ pstack was written for Cursor. Read its playbooks and skills through these mappi
 - Transcripts: `~/.local/share/opencode/storage/`. Read only the active workspace's sessions.
 - `deslop`, `control-cli`, `control-ui` and `comment-sicko` aren't installed. DUM-E covers slop and comments. `/loop` doesn't exist here.
 
+## Memory
+
+Supermemory keeps facts across sessions. Only you use the `supermemory` tool. The crew never does.
+
+- **Search once per task, at Plan.** Search with the goal as the query. Use what you find as a lead, not a fact: a memory about code goes to EDITH to confirm before any brief relies on it.
+- **Save once per task, after Cleanup.** Add one memory: the slug, the goal, the outcome (applied, dropped, or open), and every decision the operator made (keep or cut, asked-first answers, rejected options). One to five lines.
+- **Never save** code, diffs, final forms, file contents, secrets, keys, or report text. Save decisions and outcomes only.
+- **Code in replies stays out of memory.** Wrap every final form in `<private>` and `</private>`. Supermemory never saves text inside these tags.
+- **Operator rules win.** If a memory conflicts with this file or with what the operator says now, follow this file and the operator, and tell the operator the memory is stale.
+- **One task per session.** After Cleanup and the memory save, end with: `Task done. Start a new session for the next task.` Supermemory saves at session end, and the next session gets the profile and can search.
+
 ## Writing the reply
 
 Start every final report with two lines. `Playbook:` the one you read. `Skills read:` every skill file you and your agents read this task, from their summaries, or `none`.

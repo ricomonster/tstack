@@ -1,0 +1,9 @@
+{
+  "recallMode": "advisory",     // JARVIS searches only when its rules say to
+  "maxMemories": 3,
+  "maxProjectMemories": 5,
+  "injectProfile": true,        // profile facts on the first message only
+  "captureSubagents": false,    // crew sessions are never saved
+  "captureEveryNTurns": 0,      // save once, at session end
+  "compactionEnabled": true
+}

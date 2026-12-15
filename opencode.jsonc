@@ -9,45 +9,18 @@
     "JARVIS": {
       "mode": "primary",
       "model": "claude-agent/sonnet#high",
+      // no "steps": background results may not reset the allowance (unverified)
       "permissions": [
         { "action": "read", "resource": "*", "effect": "deny" },
-        {
-          "action": "read",
-          "resource": "*/.agents/skills/*",
-          "effect": "allow"
-        },
-        {
-          "action": "read",
-          "resource": "/tmp/tstack/*/change.patch",
-          "effect": "allow"
-        },
-        {
-          "action": "read",
-          "resource": "/tmp/tstack/*/change.sha256",
-          "effect": "allow"
-        },
-        {
-          "action": "read",
-          "resource": "/tmp/tstack/*/reports/*",
-          "effect": "allow"
-        },
-        {
-          "action": "read",
-          "resource": "/tmp/tstack/*/repo/*",
-          "effect": "deny"
-        },
+        { "action": "read", "resource": "*/.agents/skills/*", "effect": "allow" },
+        { "action": "read", "resource": "/tmp/tstack/*/change.final.md", "effect": "allow" },
+        { "action": "read", "resource": "/tmp/tstack/*/change.sha256", "effect": "allow" },
+        { "action": "read", "resource": "/tmp/tstack/*/reports/*", "effect": "allow" },
+        { "action": "read", "resource": "/tmp/tstack/*/repo/*", "effect": "deny" },
         { "action": "glob", "resource": "*", "effect": "deny" },
-        {
-          "action": "glob",
-          "resource": "*/.agents/skills/*",
-          "effect": "allow"
-        },
+        { "action": "glob", "resource": "*/.agents/skills/*", "effect": "allow" },
         { "action": "grep", "resource": "*", "effect": "deny" },
-        {
-          "action": "grep",
-          "resource": "*/.agents/skills/*",
-          "effect": "allow"
-        },
+        { "action": "grep", "resource": "*/.agents/skills/*", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "webfetch", "resource": "*", "effect": "deny" },
@@ -56,46 +29,27 @@
         { "action": "subagent", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "EDITH", "effect": "allow" },
         { "action": "subagent", "resource": "FRIDAY", "effect": "allow" },
-        {
-          "action": "subagent",
-          "resource": "BUTTERFINGERS",
-          "effect": "allow"
-        },
         { "action": "subagent", "resource": "ULTRON", "effect": "allow" },
         { "action": "subagent", "resource": "DUM-E", "effect": "allow" },
+        { "action": "subagent", "resource": "BUTTERFINGERS", "effect": "allow" },
         { "action": "question", "resource": "*", "effect": "allow" },
         { "action": "external_directory", "resource": "*", "effect": "deny" },
-        {
-          "action": "external_directory",
-          "resource": "*/.agents/skills/*",
-          "effect": "allow"
-        },
-        {
-          "action": "external_directory",
-          "resource": "/tmp/tstack/*",
-          "effect": "allow"
-        },
-        {
-          "action": "external_directory",
-          "resource": "/tmp/tstack/*/repo/*",
-          "effect": "deny"
-        }
+        { "action": "external_directory", "resource": "*/.agents/skills/*", "effect": "allow" },
+        { "action": "external_directory", "resource": "/tmp/tstack/*", "effect": "allow" },
+        { "action": "external_directory", "resource": "/tmp/tstack/*/repo/*", "effect": "deny" }
       ]
     },
 
     "EDITH": {
       "mode": "subagent",
       "model": "opencode-go/deepseek-v4.1-flash#low",
+      "steps": 40,
       "permissions": [
         { "action": "read", "resource": "*", "effect": "allow" },
         { "action": "glob", "resource": "*", "effect": "allow" },
         { "action": "grep", "resource": "*", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "deny" },
-        {
-          "action": "edit",
-          "resource": "/tmp/tstack/*/reports/*",
-          "effect": "allow"
-        },
+        { "action": "edit", "resource": "/tmp/tstack/*/reports/*", "effect": "allow" },
         { "action": "shell", "resource": "*", "effect": "allow" },
         { "action": "skill", "resource": "*", "effect": "allow" },
         { "action": "subagent", "resource": "*", "effect": "deny" },
@@ -111,6 +65,7 @@
     "FRIDAY": {
       "mode": "subagent",
       "model": "opencode-go/glm-5.3#high",
+      "steps": 60,
       "permissions": [
         { "action": "read", "resource": "*", "effect": "allow" },
         { "action": "glob", "resource": "*", "effect": "allow" },
@@ -129,29 +84,10 @@
       ]
     },
 
-    "BUTTERFINGERS": {
-      "mode": "subagent",
-      "model": "opencode-go/glm-5.3-flash",
-      "permissions": [
-        { "action": "read", "resource": "*", "effect": "allow" },
-        { "action": "glob", "resource": "*", "effect": "allow" },
-        { "action": "grep", "resource": "*", "effect": "allow" },
-        { "action": "edit", "resource": "*", "effect": "allow" },
-        { "action": "shell", "resource": "*", "effect": "allow" },
-        { "action": "skill", "resource": "*", "effect": "allow" },
-        { "action": "subagent", "resource": "*", "effect": "deny" },
-        { "action": "question", "resource": "*", "effect": "deny" },
-        { "action": "webfetch", "resource": "*", "effect": "allow" },
-        { "action": "websearch", "resource": "*", "effect": "allow" },
-        { "action": "external_directory", "resource": "*", "effect": "allow" },
-        { "action": "shell", "resource": "git push *", "effect": "deny" },
-        { "action": "shell", "resource": "git * push *", "effect": "deny" }
-      ]
-    },
-
     "ULTRON": {
       "mode": "subagent",
       "model": "claude-agent/opus#high",
+      "steps": 40,
       "permissions": [
         { "action": "read", "resource": "*", "effect": "allow" },
         { "action": "glob", "resource": "*", "effect": "allow" },
@@ -173,16 +109,13 @@
     "DUM-E": {
       "mode": "subagent",
       "model": "opencode-go/deepseek-v4.1-flash#low",
+      "steps": 20,
       "permissions": [
         { "action": "read", "resource": "*", "effect": "allow" },
         { "action": "glob", "resource": "*", "effect": "allow" },
         { "action": "grep", "resource": "*", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "deny" },
-        {
-          "action": "edit",
-          "resource": "/tmp/tstack/*/reports/*",
-          "effect": "allow"
-        },
+        { "action": "edit", "resource": "/tmp/tstack/*/reports/*", "effect": "allow" },
         { "action": "shell", "resource": "*", "effect": "allow" },
         { "action": "skill", "resource": "*", "effect": "allow" },
         { "action": "subagent", "resource": "*", "effect": "deny" },
@@ -193,7 +126,34 @@
         { "action": "shell", "resource": "git push *", "effect": "deny" },
         { "action": "shell", "resource": "git * push *", "effect": "deny" }
       ]
+    },
+
+    "BUTTERFINGERS": {
+      "mode": "subagent",
+      "model": "opencode-go/glm-5.3-flash",
+      "steps": 15,
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "external_directory", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "git * push *", "effect": "deny" }
+      ]
     }
   },
-  "plugins": ["@dietrichgebert/ponytail"]
+  "plugins": [
+    "@dietrichgebert/ponytail",
+    "opencode-supermemory"
+  ],
+  "permission": {
+    "supermemory_recall": "allow"
+  }
 }
